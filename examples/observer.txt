@@ -1,0 +1,484 @@
+WELCOME observer tick=0
+STATE tick=0 total=6 delivered=0 failed=0 distance=0 weather=GOOD
+DRONE id=1 position=(0,9) energy=150/150 status=IDLE
+DRONE id=2 position=(0,9) energy=200/200 status=IDLE
+DRONE id=3 position=(9,9) energy=180/180 status=IDLE
+ORDER id=1 destination=(2,2) status=PENDING plane=-1 arrival=0 deadline=40
+ORDER id=2 destination=(8,2) status=PENDING plane=-1 arrival=5 deadline=60
+ORDER id=3 destination=(7,7) status=PENDING plane=-1 arrival=10 deadline=80
+ORDER id=4 destination=(3,8) status=PENDING plane=-1 arrival=20 deadline=100
+ORDER id=5 destination=(8,8) status=PENDING plane=-1 arrival=30 deadline=120
+ORDER id=6 destination=(1,5) status=PENDING plane=-1 arrival=40 deadline=130
+STATION id=1 position=(0,9) charging=0/2
+STATION id=2 position=(9,9) charging=0/1
+EVENT orders [0] Order #1 received: (2,2), weight=3, deadline=40
+EVENT dispatcher [0] Order #1 assigned to Plane #1
+EVENT drones [0] Plane #1 moved to (0,8), energy=145
+STATE tick=1 total=6 delivered=0 failed=0 distance=1 weather=GOOD
+EVENT drones [1] Plane #1 moved to (0,7), energy=140
+STATE tick=2 total=6 delivered=0 failed=0 distance=2 weather=GOOD
+EVENT drones [2] Plane #1 moved to (0,6), energy=135
+STATE tick=3 total=6 delivered=0 failed=0 distance=3 weather=GOOD
+EVENT drones [3] Plane #1 moved to (0,5), energy=130
+STATE tick=4 total=6 delivered=0 failed=0 distance=4 weather=GOOD
+EVENT drones [4] Plane #1 moved to (0,4), energy=125
+STATE tick=5 total=6 delivered=0 failed=0 distance=5 weather=GOOD
+EVENT weather [5] Weather changed to BAD (flights suspended)
+EVENT orders [5] Order #2 received: (8,2), weight=6, deadline=60
+STATE tick=6 total=6 delivered=0 failed=0 distance=5 weather=BAD
+STATE tick=7 total=6 delivered=0 failed=0 distance=5 weather=BAD
+STATE tick=8 total=6 delivered=0 failed=0 distance=5 weather=BAD
+STATE tick=9 total=6 delivered=0 failed=0 distance=5 weather=BAD
+STATE tick=10 total=6 delivered=0 failed=0 distance=5 weather=BAD
+EVENT weather [10] Weather changed to GOOD (flights resumed)
+EVENT orders [10] Order #3 received: (7,7), weight=4, deadline=80
+EVENT dispatcher [10] Order #2 assigned to Plane #2
+EVENT dispatcher [10] Order #3 assigned to Plane #3
+EVENT drones [10] Plane #1 route replanned after weather change
+EVENT drones [10] Plane #1 moved to (0,3), energy=120
+EVENT drones [10] Plane #2 moved to (0,8), energy=195
+EVENT drones [10] Plane #3 moved to (8,9), energy=175
+STATE tick=11 total=6 delivered=0 failed=0 distance=8 weather=GOOD
+EVENT drones [11] Plane #1 moved to (0,2), energy=115
+EVENT drones [11] Plane #2 moved to (0,7), energy=190
+EVENT drones [11] Plane #3 moved to (7,9), energy=170
+STATE tick=12 total=6 delivered=0 failed=0 distance=11 weather=GOOD
+EVENT drones [12] Plane #1 moved to (0,1), energy=110
+EVENT drones [12] Plane #2 moved to (0,6), energy=185
+EVENT drones [12] Plane #3 moved to (6,9), energy=165
+STATE tick=13 total=6 delivered=0 failed=0 distance=14 weather=GOOD
+EVENT drones [13] Plane #1 moved to (0,0), energy=105
+EVENT drones [13] Plane #1 picked up Order #1 at warehouse
+EVENT drones [13] Plane #2 moved to (0,5), energy=180
+EVENT drones [13] Plane #3 moved to (5,9), energy=160
+STATE tick=14 total=6 delivered=0 failed=0 distance=17 weather=GOOD
+EVENT drones [14] Plane #1 moved to (1,0), energy=100
+EVENT drones [14] Plane #2 moved to (0,4), energy=175
+EVENT drones [14] Plane #3 moved to (4,9), energy=155
+STATE tick=15 total=6 delivered=0 failed=0 distance=20 weather=GOOD
+EVENT weather [15] Weather changed to BAD (flights suspended)
+STATE tick=16 total=6 delivered=0 failed=0 distance=20 weather=BAD
+STATE tick=17 total=6 delivered=0 failed=0 distance=20 weather=BAD
+STATE tick=18 total=6 delivered=0 failed=0 distance=20 weather=BAD
+STATE tick=19 total=6 delivered=0 failed=0 distance=20 weather=BAD
+STATE tick=20 total=6 delivered=0 failed=0 distance=20 weather=BAD
+EVENT weather [20] Weather changed to GOOD (flights resumed)
+EVENT orders [20] Order #4 received: (3,8), weight=9, deadline=100
+EVENT drones [20] Plane #1 route replanned after weather change
+EVENT drones [20] Plane #1 moved to (2,0), energy=95
+EVENT drones [20] Plane #2 route replanned after weather change
+EVENT drones [20] Plane #2 moved to (0,3), energy=170
+EVENT drones [20] Plane #3 route replanned after weather change
+EVENT drones [20] Plane #3 moved to (3,9), energy=150
+STATE tick=21 total=6 delivered=0 failed=0 distance=23 weather=GOOD
+EVENT drones [21] Plane #1 moved to (2,1), energy=90
+EVENT drones [21] Plane #2 moved to (0,2), energy=165
+EVENT drones [21] Plane #3 moved to (2,9), energy=145
+STATE tick=22 total=6 delivered=0 failed=0 distance=26 weather=GOOD
+EVENT drones [22] Plane #1 moved to (2,2), energy=85
+EVENT drones [22] Plane #1 delivered Order #1 at (2,2)
+EVENT drones [22] Plane #1 returning to Station #1
+EVENT drones [22] Plane #2 moved to (0,1), energy=160
+EVENT drones [22] Plane #3 moved to (1,9), energy=140
+STATE tick=23 total=6 delivered=1 failed=0 distance=29 weather=GOOD
+EVENT drones [23] Plane #1 moved to (1,2), energy=80
+EVENT drones [23] Plane #2 moved to (0,0), energy=155
+EVENT drones [23] Plane #2 picked up Order #2 at warehouse
+EVENT drones [23] Plane #3 moved to (0,9), energy=135
+STATE tick=24 total=6 delivered=1 failed=0 distance=32 weather=GOOD
+EVENT drones [24] Plane #1 moved to (0,2), energy=75
+EVENT drones [24] Plane #2 moved to (1,0), energy=150
+EVENT drones [24] Plane #3 moved to (0,8), energy=130
+STATE tick=25 total=6 delivered=1 failed=0 distance=35 weather=GOOD
+EVENT weather [25] Weather changed to BAD (flights suspended)
+STATE tick=26 total=6 delivered=1 failed=0 distance=35 weather=BAD
+STATE tick=27 total=6 delivered=1 failed=0 distance=35 weather=BAD
+STATE tick=28 total=6 delivered=1 failed=0 distance=35 weather=BAD
+STATE tick=29 total=6 delivered=1 failed=0 distance=35 weather=BAD
+STATE tick=30 total=6 delivered=1 failed=0 distance=35 weather=BAD
+EVENT weather [30] Weather changed to GOOD (flights resumed)
+EVENT orders [30] Order #5 received: (8,8), weight=5, deadline=120
+EVENT drones [30] Plane #1 route replanned after weather change
+EVENT drones [30] Plane #1 moved to (0,3), energy=70
+EVENT drones [30] Plane #2 route replanned after weather change
+EVENT drones [30] Plane #2 moved to (2,0), energy=145
+EVENT drones [30] Plane #3 route replanned after weather change
+EVENT drones [30] Plane #3 moved to (0,7), energy=125
+STATE tick=31 total=6 delivered=1 failed=0 distance=38 weather=GOOD
+EVENT drones [31] Plane #1 moved to (0,4), energy=65
+EVENT drones [31] Plane #2 moved to (3,0), energy=140
+EVENT drones [31] Plane #3 moved to (0,6), energy=120
+STATE tick=32 total=6 delivered=1 failed=0 distance=41 weather=GOOD
+EVENT drones [32] Plane #1 moved to (0,5), energy=60
+EVENT drones [32] Plane #2 moved to (4,0), energy=135
+EVENT drones [32] Plane #3 moved to (0,5), energy=115
+STATE tick=33 total=6 delivered=1 failed=0 distance=44 weather=GOOD
+EVENT drones [33] Plane #1 moved to (0,6), energy=55
+EVENT drones [33] Plane #2 moved to (5,0), energy=130
+EVENT drones [33] Plane #3 moved to (0,4), energy=110
+STATE tick=34 total=6 delivered=1 failed=0 distance=47 weather=GOOD
+EVENT drones [34] Plane #1 moved to (0,7), energy=50
+EVENT drones [34] Plane #2 moved to (6,0), energy=125
+EVENT drones [34] Plane #3 moved to (0,3), energy=105
+STATE tick=35 total=6 delivered=1 failed=0 distance=50 weather=GOOD
+EVENT weather [35] Weather changed to BAD (flights suspended)
+STATE tick=36 total=6 delivered=1 failed=0 distance=50 weather=BAD
+STATE tick=37 total=6 delivered=1 failed=0 distance=50 weather=BAD
+STATE tick=38 total=6 delivered=1 failed=0 distance=50 weather=BAD
+STATE tick=39 total=6 delivered=1 failed=0 distance=50 weather=BAD
+STATE tick=40 total=6 delivered=1 failed=0 distance=50 weather=BAD
+EVENT weather [40] Weather changed to GOOD (flights resumed)
+EVENT orders [40] Order #6 received: (1,5), weight=2, deadline=130
+EVENT drones [40] Plane #1 route replanned after weather change
+EVENT drones [40] Plane #1 moved to (0,8), energy=45
+EVENT drones [40] Plane #2 route replanned after weather change
+EVENT drones [40] Plane #2 moved to (7,0), energy=120
+EVENT drones [40] Plane #3 route replanned after weather change
+EVENT drones [40] Plane #3 moved to (0,2), energy=100
+STATE tick=41 total=6 delivered=1 failed=0 distance=53 weather=GOOD
+EVENT drones [41] Plane #1 moved to (0,9), energy=40
+EVENT drones [41] Plane #1 arrived at Station #1: charging
+EVENT drones [41] Plane #2 moved to (8,0), energy=115
+EVENT drones [41] Plane #3 moved to (0,1), energy=95
+EVENT stations [41] Drone #1 charging: 50/150
+STATE tick=42 total=6 delivered=1 failed=0 distance=56 weather=GOOD
+EVENT drones [42] Plane #2 moved to (8,1), energy=110
+EVENT drones [42] Plane #3 moved to (0,0), energy=90
+EVENT drones [42] Plane #3 picked up Order #3 at warehouse
+EVENT stations [42] Drone #1 charging: 60/150
+STATE tick=43 total=6 delivered=1 failed=0 distance=58 weather=GOOD
+EVENT drones [43] Plane #2 moved to (8,2), energy=105
+EVENT drones [43] Plane #2 delivered Order #2 at (8,2)
+EVENT drones [43] Plane #2 returning to Station #2
+EVENT drones [43] Plane #3 moved to (1,0), energy=85
+EVENT stations [43] Drone #1 charging: 70/150
+STATE tick=44 total=6 delivered=2 failed=0 distance=60 weather=GOOD
+EVENT drones [44] Plane #2 moved to (9,2), energy=100
+EVENT drones [44] Plane #3 moved to (2,0), energy=80
+EVENT stations [44] Drone #1 charging: 80/150
+STATE tick=45 total=6 delivered=2 failed=0 distance=62 weather=GOOD
+EVENT weather [45] Weather changed to BAD (flights suspended)
+EVENT stations [45] Drone #1 charging: 90/150
+STATE tick=46 total=6 delivered=2 failed=0 distance=62 weather=BAD
+EVENT stations [46] Drone #1 charging: 100/150
+STATE tick=47 total=6 delivered=2 failed=0 distance=62 weather=BAD
+EVENT stations [47] Drone #1 charging: 110/150
+STATE tick=48 total=6 delivered=2 failed=0 distance=62 weather=BAD
+EVENT stations [48] Drone #1 charging: 120/150
+STATE tick=49 total=6 delivered=2 failed=0 distance=62 weather=BAD
+EVENT stations [49] Drone #1 charging: 130/150
+STATE tick=50 total=6 delivered=2 failed=0 distance=62 weather=BAD
+EVENT weather [50] Weather changed to GOOD (flights resumed)
+EVENT drones [50] Plane #2 route replanned after weather change
+EVENT drones [50] Plane #2 moved to (9,3), energy=95
+EVENT drones [50] Plane #3 route replanned after weather change
+EVENT drones [50] Plane #3 moved to (3,0), energy=75
+EVENT stations [50] Drone #1 charging: 140/150
+STATE tick=51 total=6 delivered=2 failed=0 distance=64 weather=GOOD
+EVENT drones [51] Plane #2 moved to (9,4), energy=90
+EVENT drones [51] Plane #3 moved to (4,0), energy=70
+EVENT stations [51] Drone #1 finished charging at station #1
+STATE tick=52 total=6 delivered=2 failed=0 distance=66 weather=GOOD
+EVENT dispatcher [52] Order #5 assigned to Plane #1
+EVENT drones [52] Plane #1 moved to (0,8), energy=145
+EVENT drones [52] Plane #2 moved to (9,5), energy=85
+EVENT drones [52] Plane #3 moved to (5,0), energy=65
+STATE tick=53 total=6 delivered=2 failed=0 distance=69 weather=GOOD
+EVENT drones [53] Plane #1 moved to (0,7), energy=140
+EVENT drones [53] Plane #2 moved to (9,6), energy=80
+EVENT drones [53] Plane #3 moved to (6,0), energy=60
+STATE tick=54 total=6 delivered=2 failed=0 distance=72 weather=GOOD
+EVENT drones [54] Plane #1 moved to (0,6), energy=135
+EVENT drones [54] Plane #2 moved to (9,7), energy=75
+EVENT drones [54] Plane #3 moved to (7,0), energy=55
+STATE tick=55 total=6 delivered=2 failed=0 distance=75 weather=GOOD
+EVENT weather [55] Weather changed to BAD (flights suspended)
+STATE tick=56 total=6 delivered=2 failed=0 distance=75 weather=BAD
+STATE tick=57 total=6 delivered=2 failed=0 distance=75 weather=BAD
+STATE tick=58 total=6 delivered=2 failed=0 distance=75 weather=BAD
+STATE tick=59 total=6 delivered=2 failed=0 distance=75 weather=BAD
+STATE tick=60 total=6 delivered=2 failed=0 distance=75 weather=BAD
+EVENT weather [60] Weather changed to GOOD (flights resumed)
+EVENT drones [60] Plane #1 route replanned after weather change
+EVENT drones [60] Plane #1 moved to (0,5), energy=130
+EVENT drones [60] Plane #2 route replanned after weather change
+EVENT drones [60] Plane #2 moved to (9,8), energy=70
+EVENT drones [60] Plane #3 route replanned after weather change
+EVENT drones [60] Plane #3 moved to (7,1), energy=50
+STATE tick=61 total=6 delivered=2 failed=0 distance=78 weather=GOOD
+EVENT drones [61] Plane #1 moved to (0,4), energy=125
+EVENT drones [61] Plane #2 moved to (9,9), energy=65
+EVENT drones [61] Plane #2 arrived at Station #2: charging
+EVENT drones [61] Plane #3 moved to (7,2), energy=45
+EVENT stations [61] Drone #2 charging: 80/200
+STATE tick=62 total=6 delivered=2 failed=0 distance=81 weather=GOOD
+EVENT drones [62] Plane #1 moved to (0,3), energy=120
+EVENT drones [62] Plane #3 moved to (7,3), energy=40
+EVENT stations [62] Drone #2 charging: 95/200
+STATE tick=63 total=6 delivered=2 failed=0 distance=83 weather=GOOD
+EVENT drones [63] Plane #1 moved to (0,2), energy=115
+EVENT drones [63] Plane #3 moved to (7,4), energy=35
+EVENT stations [63] Drone #2 charging: 110/200
+STATE tick=64 total=6 delivered=2 failed=0 distance=85 weather=GOOD
+EVENT drones [64] Plane #1 moved to (0,1), energy=110
+EVENT drones [64] Plane #3 moved to (7,5), energy=30
+EVENT stations [64] Drone #2 charging: 125/200
+STATE tick=65 total=6 delivered=2 failed=0 distance=87 weather=GOOD
+EVENT weather [65] Weather changed to BAD (flights suspended)
+EVENT stations [65] Drone #2 charging: 140/200
+STATE tick=66 total=6 delivered=2 failed=0 distance=87 weather=BAD
+EVENT stations [66] Drone #2 charging: 155/200
+STATE tick=67 total=6 delivered=2 failed=0 distance=87 weather=BAD
+EVENT stations [67] Drone #2 charging: 170/200
+STATE tick=68 total=6 delivered=2 failed=0 distance=87 weather=BAD
+EVENT stations [68] Drone #2 charging: 185/200
+STATE tick=69 total=6 delivered=2 failed=0 distance=87 weather=BAD
+EVENT stations [69] Drone #2 finished charging at station #2
+STATE tick=70 total=6 delivered=2 failed=0 distance=87 weather=BAD
+EVENT weather [70] Weather changed to GOOD (flights resumed)
+EVENT dispatcher [70] Order #4 assigned to Plane #2
+EVENT drones [70] Plane #1 route replanned after weather change
+EVENT drones [70] Plane #1 moved to (0,0), energy=105
+EVENT drones [70] Plane #1 picked up Order #5 at warehouse
+EVENT drones [70] Plane #2 moved to (8,9), energy=195
+EVENT drones [70] Plane #3 route replanned after weather change
+EVENT drones [70] Plane #3 moved to (7,6), energy=25
+STATE tick=71 total=6 delivered=2 failed=0 distance=90 weather=GOOD
+EVENT drones [71] Plane #1 moved to (1,0), energy=100
+EVENT drones [71] Plane #2 moved to (7,9), energy=190
+EVENT drones [71] Plane #3 moved to (7,7), energy=20
+EVENT drones [71] Plane #3 delivered Order #3 at (7,7)
+EVENT drones [71] Plane #3 returning to Station #2
+STATE tick=72 total=6 delivered=3 failed=0 distance=93 weather=GOOD
+EVENT drones [72] Plane #1 moved to (2,0), energy=95
+EVENT drones [72] Plane #2 moved to (6,9), energy=185
+EVENT drones [72] Plane #3 moved to (8,7), energy=15
+STATE tick=73 total=6 delivered=3 failed=0 distance=96 weather=GOOD
+EVENT drones [73] Plane #1 moved to (3,0), energy=90
+EVENT drones [73] Plane #2 moved to (5,9), energy=180
+EVENT drones [73] Plane #3 moved to (9,7), energy=10
+STATE tick=74 total=6 delivered=3 failed=0 distance=99 weather=GOOD
+EVENT drones [74] Plane #1 moved to (4,0), energy=85
+EVENT drones [74] Plane #2 moved to (4,9), energy=175
+EVENT drones [74] Plane #3 moved to (9,8), energy=5
+STATE tick=75 total=6 delivered=3 failed=0 distance=102 weather=GOOD
+EVENT weather [75] Weather changed to BAD (flights suspended)
+STATE tick=76 total=6 delivered=3 failed=0 distance=102 weather=BAD
+STATE tick=77 total=6 delivered=3 failed=0 distance=102 weather=BAD
+STATE tick=78 total=6 delivered=3 failed=0 distance=102 weather=BAD
+STATE tick=79 total=6 delivered=3 failed=0 distance=102 weather=BAD
+STATE tick=80 total=6 delivered=3 failed=0 distance=102 weather=BAD
+EVENT weather [80] Weather changed to GOOD (flights resumed)
+EVENT drones [80] Plane #1 route replanned after weather change
+EVENT drones [80] Plane #1 moved to (5,0), energy=80
+EVENT drones [80] Plane #2 route replanned after weather change
+EVENT drones [80] Plane #2 moved to (3,9), energy=170
+EVENT drones [80] Plane #3 route replanned after weather change
+EVENT drones [80] Plane #3 moved to (9,9), energy=0
+EVENT drones [80] Plane #3 arrived at Station #2: charging
+EVENT stations [80] Drone #3 charging: 15/180
+STATE tick=81 total=6 delivered=3 failed=0 distance=105 weather=GOOD
+EVENT drones [81] Plane #1 moved to (6,0), energy=75
+EVENT drones [81] Plane #2 moved to (2,9), energy=165
+EVENT stations [81] Drone #3 charging: 30/180
+STATE tick=82 total=6 delivered=3 failed=0 distance=107 weather=GOOD
+EVENT drones [82] Plane #1 moved to (7,0), energy=70
+EVENT drones [82] Plane #2 moved to (1,9), energy=160
+EVENT stations [82] Drone #3 charging: 45/180
+STATE tick=83 total=6 delivered=3 failed=0 distance=109 weather=GOOD
+EVENT drones [83] Plane #1 moved to (8,0), energy=65
+EVENT drones [83] Plane #2 moved to (0,9), energy=155
+EVENT stations [83] Drone #3 charging: 60/180
+STATE tick=84 total=6 delivered=3 failed=0 distance=111 weather=GOOD
+EVENT drones [84] Plane #1 moved to (8,1), energy=60
+EVENT drones [84] Plane #2 moved to (0,8), energy=150
+EVENT stations [84] Drone #3 charging: 75/180
+STATE tick=85 total=6 delivered=3 failed=0 distance=113 weather=GOOD
+EVENT weather [85] Weather changed to BAD (flights suspended)
+EVENT stations [85] Drone #3 charging: 90/180
+STATE tick=86 total=6 delivered=3 failed=0 distance=113 weather=BAD
+EVENT stations [86] Drone #3 charging: 105/180
+STATE tick=87 total=6 delivered=3 failed=0 distance=113 weather=BAD
+EVENT stations [87] Drone #3 charging: 120/180
+STATE tick=88 total=6 delivered=3 failed=0 distance=113 weather=BAD
+EVENT stations [88] Drone #3 charging: 135/180
+STATE tick=89 total=6 delivered=3 failed=0 distance=113 weather=BAD
+EVENT stations [89] Drone #3 charging: 150/180
+STATE tick=90 total=6 delivered=3 failed=0 distance=113 weather=BAD
+EVENT weather [90] Weather changed to GOOD (flights resumed)
+EVENT drones [90] Plane #1 route replanned after weather change
+EVENT drones [90] Plane #1 moved to (8,2), energy=55
+EVENT drones [90] Plane #2 route replanned after weather change
+EVENT drones [90] Plane #2 moved to (0,7), energy=145
+EVENT stations [90] Drone #3 charging: 165/180
+STATE tick=91 total=6 delivered=3 failed=0 distance=115 weather=GOOD
+EVENT drones [91] Plane #1 moved to (8,3), energy=50
+EVENT drones [91] Plane #2 moved to (0,6), energy=140
+EVENT stations [91] Drone #3 finished charging at station #2
+STATE tick=92 total=6 delivered=3 failed=0 distance=117 weather=GOOD
+EVENT dispatcher [92] Order #6 assigned to Plane #3
+EVENT drones [92] Plane #1 moved to (8,4), energy=45
+EVENT drones [92] Plane #2 moved to (0,5), energy=135
+EVENT drones [92] Plane #3 moved to (8,9), energy=175
+STATE tick=93 total=6 delivered=3 failed=0 distance=120 weather=GOOD
+EVENT drones [93] Plane #1 moved to (8,5), energy=40
+EVENT drones [93] Plane #2 moved to (0,4), energy=130
+EVENT drones [93] Plane #3 moved to (7,9), energy=170
+STATE tick=94 total=6 delivered=3 failed=0 distance=123 weather=GOOD
+EVENT drones [94] Plane #1 moved to (8,6), energy=35
+EVENT drones [94] Plane #2 moved to (0,3), energy=125
+EVENT drones [94] Plane #3 moved to (6,9), energy=165
+STATE tick=95 total=6 delivered=3 failed=0 distance=126 weather=GOOD
+EVENT weather [95] Weather changed to BAD (flights suspended)
+STATE tick=96 total=6 delivered=3 failed=0 distance=126 weather=BAD
+STATE tick=97 total=6 delivered=3 failed=0 distance=126 weather=BAD
+STATE tick=98 total=6 delivered=3 failed=0 distance=126 weather=BAD
+STATE tick=99 total=6 delivered=3 failed=0 distance=126 weather=BAD
+STATE tick=100 total=6 delivered=3 failed=0 distance=126 weather=BAD
+EVENT weather [100] Weather changed to GOOD (flights resumed)
+EVENT drones [100] Plane #1 route replanned after weather change
+EVENT drones [100] Plane #1 moved to (8,7), energy=30
+EVENT drones [100] Plane #2 route replanned after weather change
+EVENT drones [100] Plane #2 moved to (0,2), energy=120
+EVENT drones [100] Plane #3 route replanned after weather change
+EVENT drones [100] Plane #3 moved to (5,9), energy=160
+STATE tick=101 total=6 delivered=3 failed=0 distance=129 weather=GOOD
+EVENT orders [101] Order #4 expired (deadline=100)
+EVENT drones [101] Plane #2 returning to Station #1
+EVENT drones [101] Plane #1 moved to (8,8), energy=25
+EVENT drones [101] Plane #1 delivered Order #5 at (8,8)
+EVENT drones [101] Plane #1 returning to Station #2
+EVENT drones [101] Plane #2 moved to (0,3), energy=115
+EVENT drones [101] Plane #3 moved to (4,9), energy=155
+STATE tick=102 total=6 delivered=4 failed=1 distance=132 weather=GOOD
+EVENT drones [102] Plane #1 moved to (9,8), energy=20
+EVENT drones [102] Plane #2 moved to (0,4), energy=110
+EVENT drones [102] Plane #3 moved to (3,9), energy=150
+STATE tick=103 total=6 delivered=4 failed=1 distance=135 weather=GOOD
+EVENT drones [103] Plane #1 moved to (9,9), energy=15
+EVENT drones [103] Plane #1 arrived at Station #2: charging
+EVENT drones [103] Plane #2 moved to (0,5), energy=105
+EVENT drones [103] Plane #3 moved to (2,9), energy=145
+EVENT stations [103] Drone #1 charging: 30/150
+STATE tick=104 total=6 delivered=4 failed=1 distance=138 weather=GOOD
+EVENT drones [104] Plane #2 moved to (0,6), energy=100
+EVENT drones [104] Plane #3 moved to (1,9), energy=140
+EVENT stations [104] Drone #1 charging: 45/150
+STATE tick=105 total=6 delivered=4 failed=1 distance=140 weather=GOOD
+EVENT weather [105] Weather changed to BAD (flights suspended)
+EVENT stations [105] Drone #1 charging: 60/150
+STATE tick=106 total=6 delivered=4 failed=1 distance=140 weather=BAD
+EVENT stations [106] Drone #1 charging: 75/150
+STATE tick=107 total=6 delivered=4 failed=1 distance=140 weather=BAD
+EVENT stations [107] Drone #1 charging: 90/150
+STATE tick=108 total=6 delivered=4 failed=1 distance=140 weather=BAD
+EVENT stations [108] Drone #1 charging: 105/150
+STATE tick=109 total=6 delivered=4 failed=1 distance=140 weather=BAD
+EVENT stations [109] Drone #1 charging: 120/150
+STATE tick=110 total=6 delivered=4 failed=1 distance=140 weather=BAD
+EVENT weather [110] Weather changed to GOOD (flights resumed)
+EVENT drones [110] Plane #2 route replanned after weather change
+EVENT drones [110] Plane #2 moved to (0,7), energy=95
+EVENT drones [110] Plane #3 route replanned after weather change
+EVENT drones [110] Plane #3 moved to (0,9), energy=135
+EVENT stations [110] Drone #1 charging: 135/150
+STATE tick=111 total=6 delivered=4 failed=1 distance=142 weather=GOOD
+EVENT drones [111] Plane #2 moved to (0,8), energy=90
+EVENT drones [111] Plane #3 moved to (0,8), energy=130
+EVENT stations [111] Drone #1 finished charging at station #2
+STATE tick=112 total=6 delivered=4 failed=1 distance=144 weather=GOOD
+EVENT drones [112] Plane #2 moved to (0,9), energy=85
+EVENT drones [112] Plane #2 arrived at Station #1: charging
+EVENT drones [112] Plane #3 moved to (0,7), energy=125
+EVENT stations [112] Drone #2 charging: 95/200
+STATE tick=113 total=6 delivered=4 failed=1 distance=146 weather=GOOD
+EVENT drones [113] Plane #3 moved to (0,6), energy=120
+EVENT stations [113] Drone #2 charging: 105/200
+STATE tick=114 total=6 delivered=4 failed=1 distance=147 weather=GOOD
+EVENT drones [114] Plane #3 moved to (0,5), energy=115
+EVENT stations [114] Drone #2 charging: 115/200
+STATE tick=115 total=6 delivered=4 failed=1 distance=148 weather=GOOD
+EVENT weather [115] Weather changed to BAD (flights suspended)
+EVENT stations [115] Drone #2 charging: 125/200
+STATE tick=116 total=6 delivered=4 failed=1 distance=148 weather=BAD
+EVENT stations [116] Drone #2 charging: 135/200
+STATE tick=117 total=6 delivered=4 failed=1 distance=148 weather=BAD
+EVENT stations [117] Drone #2 charging: 145/200
+STATE tick=118 total=6 delivered=4 failed=1 distance=148 weather=BAD
+EVENT stations [118] Drone #2 charging: 155/200
+STATE tick=119 total=6 delivered=4 failed=1 distance=148 weather=BAD
+EVENT stations [119] Drone #2 charging: 165/200
+STATE tick=120 total=6 delivered=4 failed=1 distance=148 weather=BAD
+EVENT weather [120] Weather changed to GOOD (flights resumed)
+EVENT drones [120] Plane #3 route replanned after weather change
+EVENT drones [120] Plane #3 moved to (0,4), energy=110
+EVENT stations [120] Drone #2 charging: 175/200
+STATE tick=121 total=6 delivered=4 failed=1 distance=149 weather=GOOD
+EVENT drones [121] Plane #3 moved to (0,3), energy=105
+EVENT stations [121] Drone #2 charging: 185/200
+STATE tick=122 total=6 delivered=4 failed=1 distance=150 weather=GOOD
+EVENT drones [122] Plane #3 moved to (0,2), energy=100
+EVENT stations [122] Drone #2 charging: 195/200
+STATE tick=123 total=6 delivered=4 failed=1 distance=151 weather=GOOD
+EVENT drones [123] Plane #3 moved to (0,1), energy=95
+EVENT stations [123] Drone #2 finished charging at station #1
+STATE tick=124 total=6 delivered=4 failed=1 distance=152 weather=GOOD
+EVENT drones [124] Plane #3 moved to (0,0), energy=90
+EVENT drones [124] Plane #3 picked up Order #6 at warehouse
+STATE tick=125 total=6 delivered=4 failed=1 distance=153 weather=GOOD
+EVENT weather [125] Weather changed to BAD (flights suspended)
+STATE tick=126 total=6 delivered=4 failed=1 distance=153 weather=BAD
+STATE tick=127 total=6 delivered=4 failed=1 distance=153 weather=BAD
+STATE tick=128 total=6 delivered=4 failed=1 distance=153 weather=BAD
+STATE tick=129 total=6 delivered=4 failed=1 distance=153 weather=BAD
+STATE tick=130 total=6 delivered=4 failed=1 distance=153 weather=BAD
+EVENT weather [130] Weather changed to GOOD (flights resumed)
+EVENT drones [130] Plane #3 route replanned after weather change
+EVENT drones [130] Plane #3 moved to (1,0), energy=85
+STATE tick=131 total=6 delivered=4 failed=1 distance=154 weather=GOOD
+EVENT orders [131] Order #6 expired (deadline=130)
+EVENT drones [131] Plane #3 returning to Station #1
+EVENT drones [131] Plane #3 moved to (0,0), energy=80
+STATE tick=132 total=6 delivered=4 failed=2 distance=155 weather=GOOD
+EVENT drones [132] Plane #3 moved to (0,1), energy=75
+STATE tick=133 total=6 delivered=4 failed=2 distance=156 weather=GOOD
+EVENT drones [133] Plane #3 moved to (0,2), energy=70
+STATE tick=134 total=6 delivered=4 failed=2 distance=157 weather=GOOD
+EVENT drones [134] Plane #3 moved to (0,3), energy=65
+STATE tick=135 total=6 delivered=4 failed=2 distance=158 weather=GOOD
+EVENT weather [135] Weather changed to BAD (flights suspended)
+STATE tick=136 total=6 delivered=4 failed=2 distance=158 weather=BAD
+STATE tick=137 total=6 delivered=4 failed=2 distance=158 weather=BAD
+STATE tick=138 total=6 delivered=4 failed=2 distance=158 weather=BAD
+STATE tick=139 total=6 delivered=4 failed=2 distance=158 weather=BAD
+STATE tick=140 total=6 delivered=4 failed=2 distance=158 weather=BAD
+EVENT weather [140] Weather changed to GOOD (flights resumed)
+EVENT drones [140] Plane #3 route replanned after weather change
+EVENT drones [140] Plane #3 moved to (0,4), energy=60
+STATE tick=141 total=6 delivered=4 failed=2 distance=159 weather=GOOD
+EVENT drones [141] Plane #3 moved to (0,5), energy=55
+STATE tick=142 total=6 delivered=4 failed=2 distance=160 weather=GOOD
+EVENT drones [142] Plane #3 moved to (0,6), energy=50
+STATE tick=143 total=6 delivered=4 failed=2 distance=161 weather=GOOD
+EVENT drones [143] Plane #3 moved to (0,7), energy=45
+STATE tick=144 total=6 delivered=4 failed=2 distance=162 weather=GOOD
+EVENT drones [144] Plane #3 moved to (0,8), energy=40
+STATE tick=145 total=6 delivered=4 failed=2 distance=163 weather=GOOD
+EVENT weather [145] Weather changed to BAD (flights suspended)
+STATE tick=146 total=6 delivered=4 failed=2 distance=163 weather=BAD
+STATE tick=147 total=6 delivered=4 failed=2 distance=163 weather=BAD
+STATE tick=148 total=6 delivered=4 failed=2 distance=163 weather=BAD
+STATE tick=149 total=6 delivered=4 failed=2 distance=163 weather=BAD
+STATE tick=150 total=6 delivered=4 failed=2 distance=163 weather=BAD
+DRONE id=1 position=(9,9) energy=150/150 status=IDLE
+DRONE id=2 position=(0,9) energy=200/200 status=IDLE
+DRONE id=3 position=(0,8) energy=40/180 status=RETURNING
+ORDER id=1 destination=(2,2) status=DELIVERED plane=1 arrival=0 deadline=40
+ORDER id=2 destination=(8,2) status=DELIVERED plane=2 arrival=5 deadline=60
+ORDER id=3 destination=(7,7) status=DELIVERED plane=3 arrival=10 deadline=80
+ORDER id=4 destination=(3,8) status=FAILED plane=2 arrival=20 deadline=100
+ORDER id=5 destination=(8,8) status=DELIVERED plane=1 arrival=30 deadline=120
+ORDER id=6 destination=(1,5) status=FAILED plane=3 arrival=40 deadline=130
+STATION id=1 position=(0,9) charging=0/2
+STATION id=2 position=(9,9) charging=0/1
+FINISHED tick=150 delivered=4 failed=2 distance=163 interrupted=0

@@ -37,7 +37,12 @@ static int add_station(Scenario *s, Station station) {
     return 1;
 }
 
-static int add_order(Scenario *s, Order order) {
+int scenario_add_order(Scenario *s, Order order) {
+    if (order.id < 0 || order.weight < 0 || order.created_at < 0 ||
+        order.deadline < order.created_at || !is_valid(&s->map, order.destination))
+        return 0;
+    for (int i = 0; i < s->order_count; ++i)
+        if (s->orders[i].id == order.id) return 0;
     if (s->order_count >= 10000) return 0;
     Order *new_array = realloc(s->orders,
         ((size_t)s->order_count + 1) * sizeof(*s->orders));
@@ -133,13 +138,9 @@ int scenario_load(Scenario *s, const char *filename,
                                         v[3], v[4], v[6]);
             plane.energy = v[5];
             if (!add_plane(s, plane)) goto invalid;
-        } else if (strcmp(command, "order") == 0 && n == 6 &&
-                   v[0] >= 0 && v[3] >= 0 && v[4] >= 0 && v[5] >= v[4] &&
-                   is_valid(&s->map, make_point(v[1], v[2]))) {
-            for (int i = 0; i < s->order_count; ++i)
-                if (s->orders[i].id == v[0]) goto invalid;
-            if (!add_order(s, create_order(v[0], make_point(v[1], v[2]),
-                                           v[3], v[4], v[5]))) goto invalid;
+        } else if (strcmp(command, "order") == 0 && n == 6) {
+            Order order = create_order(v[0], make_point(v[1], v[2]), v[3], v[4], v[5]);
+            if (!scenario_add_order(s, order)) goto invalid;
         } else if (strcmp(command, "weather_interval") == 0 && n == 1 && v[0] >= 0) {
             s->weather_interval = v[0];
         } else if (strcmp(command, "max_time") == 0 && n == 1 && v[0] >= 0) {

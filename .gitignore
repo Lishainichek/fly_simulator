@@ -1,0 +1,34 @@
+# Linux build artifacts
+fly_simulator
+fly_process_simulator
+fly_process_worker
+fly_fork_unnamed
+fly_fork_named
+fly_external_shm
+fly_external_mq
+tests/test_sim
+
+# Generated reports and temporary output
+*.aux
+*.log
+*.out
+*.toc
+*.xdv
+logs/
+
+# Task 4 TCP binaries
+fly_tcp_server
+fly_tcp_client
+fly_tcp_observer
+
+fly_udp_server
+fly_udp_client
+fly_udp_observer
+
+# Local files
+.vscode/
+.idea/
+.DS_Store
+*.synctex.gz
+*.pdfsync
+__pycache__/

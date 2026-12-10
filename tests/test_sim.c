@@ -78,11 +78,11 @@ static void test_station_capacity(void) {
     assert(station_arrive(&station, &p1));
     assert(!station_arrive(&station, &p2));
     assert(station.charging_count == 1);
-    station_tick(&station, 1, 0);
+    station_tick(&station, 1, NULL);
     assert(p1.energy == 10 && p1.status == PLANE_IDLE);
     assert(station_arrive(&station, &p2));
-    station_tick(&station, 2, 0);
-    station_tick(&station, 3, 0);
+    station_tick(&station, 2, NULL);
+    station_tick(&station, 3, NULL);
     assert(p2.energy == 20 && p2.status == PLANE_IDLE);
     assert(station.charging_count == 0);
     destroy_station(&station);

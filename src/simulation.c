@@ -82,8 +82,9 @@ static void route_to_station(Simulation *sim, Delivery *delivery, Plane *plane) 
     Station *station = select_station(sim, plane);
     if (!station) {
         if (sim->verbose)
-            printf("[%d] Plane #%d: no reachable charging station, grounded at (%d,%d)\n",
-                   sim->current_time, plane->id, plane->position.x, plane->position.y);
+            event_print(&sim->log, DRONES,
+                        "[%d] Plane #%d: no reachable charging station, grounded at (%d,%d)",
+                        sim->current_time, plane->id, plane->position.x, plane->position.y);
         plane->status = PLANE_IDLE;
         complete_route(delivery);
         return;
@@ -96,24 +97,12 @@ static void route_to_station(Simulation *sim, Delivery *delivery, Plane *plane) 
         plane->status = PLANE_IDLE;
         complete_route(delivery);
     } else if (sim->verbose) {
-        printf("[%d] Plane #%d returning to Station #%d\n",
-               sim->current_time, plane->id, station->id);
+        event_print(&sim->log, DRONES, "[%d] Plane #%d returning to Station #%d",
+                    sim->current_time, plane->id, station->id);
     }
 }
 
-static void order_step(Simulation *sim, int index) {
-    Order *order = &sim->orders[index];
-    if (order->status == ORDER_DELIVERED || order->status == ORDER_FAILED) return;
-    if (sim->current_time <= order->deadline) {
-        if (sim->current_time == order->created_at && sim->verbose)
-            printf("[%d] Order #%d received: (%d,%d), weight=%d, deadline=%d\n",
-                   sim->current_time, order->id, order->destination.x,
-                   order->destination.y, order->weight, order->deadline);
-        return;
-    }
-    if (sim->verbose)
-        printf("[%d] Order #%d expired (deadline=%d)\n",
-               sim->current_time, order->id, order->deadline);
+static void cancel_order(Simulation *sim, Order *order) {
     order_fail(order);
     for (int i = 0; i < sim->delivery_count; ++i) {
         Delivery *delivery = &sim->deliveries[i];
@@ -122,6 +111,22 @@ static void order_step(Simulation *sim, int index) {
         Plane *plane = find_plane(sim, delivery->plane_id);
         if (plane) route_to_station(sim, delivery, plane);
     }
+}
+
+static void order_step(Simulation *sim, int index) {
+    Order *order = &sim->orders[index];
+    if (order->status == ORDER_DELIVERED || order->status == ORDER_FAILED) return;
+    if (sim->current_time <= order->deadline) {
+        if (sim->current_time == order->created_at && sim->verbose)
+            event_print(&sim->log, ORDERS, "[%d] Order #%d received: (%d,%d), weight=%d, deadline=%d",
+                        sim->current_time, order->id, order->destination.x,
+                        order->destination.y, order->weight, order->deadline);
+        return;
+    }
+    if (sim->verbose)
+        event_print(&sim->log, ORDERS, "[%d] Order #%d expired (deadline=%d)",
+                    sim->current_time, order->id, order->deadline);
+    cancel_order(sim, order);
 }
 
 static void dispatcher_step(Simulation *sim) {
@@ -149,8 +154,8 @@ static void dispatcher_step(Simulation *sim) {
         delivery->order_id = order->id;
         delivery->stage = DELIVERY_TO_WAREHOUSE;
         if (sim->verbose)
-            printf("[%d] Order #%d assigned to Plane #%d\n",
-                   sim->current_time, order->id, plane->id);
+            event_print(&sim->log, DISPATCHER, "[%d] Order #%d assigned to Plane #%d",
+                        sim->current_time, order->id, plane->id);
     }
     for (int j = 0; j < sim->delivery_count; ++j) {
         Delivery *delivery = &sim->deliveries[j];
@@ -170,21 +175,20 @@ static void arrive_at_station(Simulation *sim, Delivery *delivery, Plane *plane)
     if (plane->energy == plane->max_energy) {
         plane->status = PLANE_IDLE;
         if (sim->verbose)
-            printf("[%d] Plane #%d arrived at Station #%d fully charged\n",
-                   sim->current_time, plane->id, station->id);
+            event_print(&sim->log, DRONES, "[%d] Plane #%d arrived at Station #%d fully charged",
+                        sim->current_time, plane->id, station->id);
         complete_route(delivery);
         return;
     }
     if (station_arrive(station, plane)) {
         if (sim->verbose)
-            printf("[%d] Plane #%d arrived at Station #%d: %s\n",
-                   sim->current_time, plane->id, station->id,
-                   "charging");
+            event_print(&sim->log, DRONES, "[%d] Plane #%d arrived at Station #%d: charging",
+                        sim->current_time, plane->id, station->id);
         complete_route(delivery);
     } else {
         if (plane->status != PLANE_WAITING && sim->verbose)
-            printf("[%d] Plane #%d waiting for slot at Station #%d\n",
-                   sim->current_time, plane->id, station->id);
+            event_print(&sim->log, DRONES, "[%d] Plane #%d waiting for slot at Station #%d",
+                        sim->current_time, plane->id, station->id);
         plane->status = PLANE_WAITING;
     }
 }
@@ -193,14 +197,14 @@ static void arrive_at_destination(Simulation *sim, Delivery *delivery, Plane *pl
     Order *order = find_order(sim, delivery->order_id);
     if (order && order_deliver(order, plane->id, sim->current_time)) {
         if (sim->verbose)
-            printf("[%d] Plane #%d delivered Order #%d at (%d,%d)\n",
-                   sim->current_time, plane->id, order->id,
-                   plane->position.x, plane->position.y);
+            event_print(&sim->log, DRONES, "[%d] Plane #%d delivered Order #%d at (%d,%d)",
+                        sim->current_time, plane->id, order->id,
+                        plane->position.x, plane->position.y);
     } else if (order) {
         order_fail(order);
         if (sim->verbose)
-            printf("[%d] Plane #%d could not deliver Order #%d (deadline)\n",
-                   sim->current_time, plane->id, order->id);
+            event_print(&sim->log, DRONES, "[%d] Plane #%d could not deliver Order #%d (deadline)",
+                        sim->current_time, plane->id, order->id);
     }
     route_to_station(sim, delivery, plane);
 }
@@ -214,8 +218,8 @@ static void plane_arrive(Simulation *sim, Delivery *delivery, Plane *plane) {
                 break;
             }
             if (sim->verbose)
-                printf("[%d] Plane #%d picked up Order #%d at warehouse\n",
-                       sim->current_time, plane->id, order->id);
+                event_print(&sim->log, DRONES, "[%d] Plane #%d picked up Order #%d at warehouse",
+                            sim->current_time, plane->id, order->id);
             delivery->stage = DELIVERY_TO_DESTINATION;
             if (!build_path(sim, delivery, plane->position, order->destination)) {
                 order_fail(order);
@@ -256,8 +260,8 @@ static void plane_step(Simulation *sim, int index) {
             return;
         }
         if (sim->verbose)
-            printf("[%d] Plane #%d route replanned after weather change\n",
-                   sim->current_time, plane->id);
+            event_print(&sim->log, DRONES, "[%d] Plane #%d route replanned after weather change",
+                        sim->current_time, plane->id);
     }
     if (delivery->path_index + 1 < delivery->path_length) {
         Point next = delivery->path[delivery->path_index + 1];
@@ -268,9 +272,9 @@ static void plane_step(Simulation *sim, int index) {
         ++delivery->path_index;
         ++sim->total_distance;
         if (sim->verbose)
-            printf("[%d] Plane #%d moved to (%d,%d), energy=%d\n",
-                   sim->current_time, plane->id, plane->position.x,
-                   plane->position.y, plane->energy);
+            event_print(&sim->log, DRONES, "[%d] Plane #%d moved to (%d,%d), energy=%d",
+                        sim->current_time, plane->id, plane->position.x,
+                        plane->position.y, plane->energy);
     }
     if (delivery->path_index + 1 >= delivery->path_length)
         plane_arrive(sim, delivery, plane);
@@ -278,7 +282,7 @@ static void plane_step(Simulation *sim, int index) {
 
 static void station_step(Simulation *sim, int index) {
     station_tick(&sim->dispatcher.stations[index], sim->current_time,
-                 sim->verbose);
+                 sim->verbose ? &sim->log : NULL);
 }
 
 Simulation create_simulation(Dispatcher dispatcher, Order *orders,
@@ -289,6 +293,7 @@ Simulation create_simulation(Dispatcher dispatcher, Order *orders,
     sim.order_count = order_count;
     sim.max_time = max_time;
     sim.verbose = 1;
+    sim.threaded = 1;
     sim.weather = create_weather(5);
     sim.delivery_count = dispatcher.plane_count;
     if (sim.delivery_count > 0) {
@@ -306,28 +311,37 @@ Simulation create_simulation(Dispatcher dispatcher, Order *orders,
     }
     return sim;
 }
+
 typedef struct {
     Simulation *sim;
     int index;
-    int role;
+    Role role;
 } Worker;
+
+static void run_step(Simulation *sim, Role role, int index) {
+    switch (role) {
+        case ORDERS: order_step(sim, index); break;
+        case DISPATCHER: dispatcher_step(sim); break;
+        case DRONES: plane_step(sim, index); break;
+        case STATIONS: station_step(sim, index); break;
+        default: break;
+    }
+}
 
 static void *worker_main(void *arg) {
     Worker *w = arg;
-    Simulation *sim = w->sim;
-    pthread_mutex_lock(&sim->mutex);
-    switch (w->role) {
-        case 0: order_step(sim, w->index); break;
-        case 1: dispatcher_step(sim); break;
-        case 2: plane_step(sim, w->index); break;
-        case 3: station_step(sim, w->index); break;
-    }
-    pthread_mutex_unlock(&sim->mutex);
+    pthread_mutex_lock(&w->sim->mutex);
+    run_step(w->sim, w->role, w->index);
+    pthread_mutex_unlock(&w->sim->mutex);
     return NULL;
 }
 
-static int run_phase(Simulation *sim, int role, int count) {
+static int run_phase(Simulation *sim, Role role, int count) {
     if (count == 0) return 1;
+    if (!sim->threaded) {
+        for (int i = 0; i < count; ++i) run_step(sim, role, i);
+        return 1;
+    }
     pthread_t *threads = malloc((size_t)count * sizeof(*threads));
     Worker *workers = malloc((size_t)count * sizeof(*workers));
     if (!threads || !workers) {
@@ -350,7 +364,7 @@ static int run_phase(Simulation *sim, int role, int count) {
 
 int simulation_tick(Simulation *sim) {
     if (!sim || (sim->delivery_count > 0 && !sim->deliveries)) return 0;
-    if (!sim->mutex_ready) {
+    if (sim->threaded && !sim->mutex_ready) {
         if (pthread_mutex_init(&sim->mutex, NULL) != 0) return 0;
         sim->mutex_ready = 1;
     }
@@ -358,19 +372,19 @@ int simulation_tick(Simulation *sim) {
     weather_tick(&sim->weather, sim->current_time);
     if (before != sim->weather.type) {
         if (sim->verbose)
-            printf("[%d] Weather changed to %s (%s)\n",
-                   sim->current_time, weather_name(&sim->weather),
-                   weather_can_fly(&sim->weather) ? "flights resumed" : "flights suspended");
+            event_print(&sim->log, WEATHER, "[%d] Weather changed to %s (%s)",
+                        sim->current_time, weather_name(&sim->weather),
+                        weather_can_fly(&sim->weather) ? "flights resumed" : "flights suspended");
         if (weather_can_fly(&sim->weather)) {
             for (int i = 0; i < sim->delivery_count; ++i)
                 if (sim->deliveries[i].stage != DELIVERY_FINISHED)
                     sim->deliveries[i].replan_required = 1;
         }
     }
-    if (!run_phase(sim, 0, sim->order_count) ||
-        !run_phase(sim, 1, 1) ||
-        !run_phase(sim, 2, sim->delivery_count) ||
-        !run_phase(sim, 3, sim->dispatcher.station_count)) return 0;
+    if (!run_phase(sim, ORDERS, sim->order_count) ||
+        !run_phase(sim, DISPATCHER, 1) ||
+        !run_phase(sim, DRONES, sim->delivery_count) ||
+        !run_phase(sim, STATIONS, sim->dispatcher.station_count)) return 0;
     ++sim->current_time;
     if (sim->delay_ms > 0) {
         struct timespec delay = {sim->delay_ms / 1000, (long)(sim->delay_ms % 1000) * 1000000L};
@@ -379,7 +393,9 @@ int simulation_tick(Simulation *sim) {
     return 1;
 }
 
-static int all_done(const Simulation *sim) {
+int simulation_done(const Simulation *sim) {
+    if (sim->max_time > 0 && sim->current_time >= sim->max_time) return 1;
+    if (sim->current_time == INT_MAX) return 1;
     for (int i = 0; i < sim->order_count; ++i)
         if (sim->orders[i].status != ORDER_DELIVERED &&
             sim->orders[i].status != ORDER_FAILED) return 0;
@@ -388,22 +404,25 @@ static int all_done(const Simulation *sim) {
     return 1;
 }
 
+void simulation_finish_time_limit(Simulation *sim) {
+    if (sim->current_time < INT_MAX &&
+        (sim->max_time == 0 || sim->current_time < sim->max_time)) return;
+    for (int i = 0; i < sim->order_count; ++i) {
+        Order *order = &sim->orders[i];
+        if (order->status == ORDER_DELIVERED || order->status == ORDER_FAILED) continue;
+        if (sim->verbose)
+            event_print(&sim->log, ORDERS, "[%d] Order #%d failed: simulation time limit",
+                        sim->current_time, order->id);
+        cancel_order(sim, order);
+    }
+}
+
 int simulation_run(Simulation *sim) {
-    if (!sim) return 0;
-    if (sim->order_count > 0 && sim->delivery_count == 0 && sim->dispatcher.plane_count > 0)
-        return 0;
-    while (!sim->stop_requested &&
-           (sim->max_time == 0 || sim->current_time < sim->max_time) &&
-           !all_done(sim)) {
+    if (!sim || sim->delivery_count != sim->dispatcher.plane_count) return 0;
+    while (!sim->stop_requested && !simulation_done(sim)) {
         if (!simulation_tick(sim)) return 0;
     }
-    if (sim->max_time > 0 && sim->current_time >= sim->max_time) {
-        for (int i = 0; i < sim->order_count; ++i) {
-            if (order_fail(&sim->orders[i]) && sim->verbose)
-                printf("[%d] Order #%d failed: simulation time limit\n",
-                       sim->current_time, sim->orders[i].id);
-        }
-    }
+    simulation_finish_time_limit(sim);
     return 1;
 }
 
@@ -419,24 +438,29 @@ void destroy_simulation(Simulation *sim) {
     sim->delivery_count = 0;
 }
 
-void simulation_print_statistics(const Simulation *sim) {
-    int delivered = 0, failed = 0, pending = 0, progress = 0;
+Statistics simulation_statistics(const Simulation *sim) {
+    Statistics stats = {0};
     for (int i = 0; i < sim->order_count; ++i) {
         switch (sim->orders[i].status) {
-            case ORDER_DELIVERED: ++delivered; break;
-            case ORDER_FAILED: ++failed; break;
-            case ORDER_PENDING: ++pending; break;
-            default: ++progress; break;
+            case ORDER_DELIVERED: ++stats.delivered; break;
+            case ORDER_FAILED: ++stats.failed; break;
+            case ORDER_PENDING: ++stats.pending; break;
+            default: ++stats.progress; break;
         }
     }
+    return stats;
+}
+
+void simulation_print_statistics(const Simulation *sim) {
+    Statistics stats = simulation_statistics(sim);
     printf("\n=== SIMULATION STATISTICS ===\n");
     printf("Simulation time: %d\n", sim->current_time);
     printf("Total orders: %d\n", sim->order_count);
-    printf("Delivered orders: %d\n", delivered);
-    printf("Failed orders: %d\n", failed);
-    printf("Pending orders: %d\n", pending);
-    printf("Orders in progress: %d\n", progress);
+    printf("Delivered orders: %d\n", stats.delivered);
+    printf("Failed orders: %d\n", stats.failed);
+    printf("Pending orders: %d\n", stats.pending);
+    printf("Orders in progress: %d\n", stats.progress);
     printf("Total flight distance: %lld\n", sim->total_distance);
     printf("Delivery success rate: %.2f%%\n",
-           sim->order_count ? 100.0 * delivered / sim->order_count : 0.0);
+           sim->order_count ? 100.0 * stats.delivered / sim->order_count : 0.0);
 }

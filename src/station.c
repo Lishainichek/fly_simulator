@@ -1,5 +1,4 @@
 #include "station.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 Station create_station(int id, Point position, int capacity, int speed) {
@@ -31,7 +30,7 @@ int station_arrive(Station *s, Plane *p) {
     return 1;
 }
 
-void station_tick(Station *s, int time, int verbose) {
+void station_tick(Station *s, int time, const EventLog *log) {
     for (int i = 0; i < s->charging_count;) {
         Plane *p = s->charging[i];
         int missing = p->max_energy - p->energy;
@@ -39,13 +38,13 @@ void station_tick(Station *s, int time, int verbose) {
             p->energy = p->max_energy;
             p->status = PLANE_IDLE;
             p->station_id = -1;
-            if (verbose) printf("[%d] Drone #%d finished charging at station #%d\n",
-                                time, p->id, s->id);
+            event_print(log, STATIONS, "[%d] Drone #%d finished charging at station #%d",
+                        time, p->id, s->id);
             s->charging[i] = s->charging[--s->charging_count];
         } else {
             p->energy += s->charging_speed;
-            if (verbose) printf("[%d] Drone #%d charging: %d/%d\n",
-                                time, p->id, p->energy, p->max_energy);
+            event_print(log, STATIONS, "[%d] Drone #%d charging: %d/%d",
+                        time, p->id, p->energy, p->max_energy);
             ++i;
         }
     }
