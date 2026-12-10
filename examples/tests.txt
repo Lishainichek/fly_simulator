@@ -1,0 +1,31 @@
+./tests/test_sim
+[TEST] test_map_bfs ... OK
+[TEST] test_plane_energy ... OK
+[TEST] test_order_states ... OK
+[TEST] test_station_capacity ... OK
+[TEST] test_dispatcher_filters ... OK
+[TEST] test_simulation_delivery ... OK
+[TEST] test_weather_pause ... OK
+[TEST] test_deadline_expiration ... OK
+[TEST] test_recharge_idle_drone ... OK
+[TEST] test_scenario_parser ... OK
+Passed 10 tests.
+python3 tests/test_udp.py
+test_bad_arguments (__main__.UdpTests.test_bad_arguments) ... ok
+test_client_limit (__main__.UdpTests.test_client_limit) ... ok
+test_client_retries (__main__.UdpTests.test_client_retries) ... ok
+test_deadlines_and_queue (__main__.UdpTests.test_deadlines_and_queue) ... ok
+test_finish_retry (__main__.UdpTests.test_finish_retry) ... ok
+test_invalid_requests (__main__.UdpTests.test_invalid_requests) ... ok
+test_live_order_and_duplicate (__main__.UdpTests.test_live_order_and_duplicate) ... ok
+test_missing_heartbeat (__main__.UdpTests.test_missing_heartbeat) ... ok
+test_reconnect (__main__.UdpTests.test_reconnect) ... ok
+test_role_filters_and_map (__main__.UdpTests.test_role_filters_and_map) ... ok
+test_server_crash (__main__.UdpTests.test_server_crash) ... ok
+test_server_interrupt (__main__.UdpTests.test_server_interrupt) ... ok
+test_time_limit (__main__.UdpTests.test_time_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 18.252s
+
+OK

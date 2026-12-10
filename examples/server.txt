@@ -1,0 +1,48 @@
+UDP server listening on 0.0.0.0:31492, scenario=scenarios/demo.txt
+observer 172.17.0.2:57489 connected at tick 0
+observer 172.17.0.3:39209 connected at tick 0
+drones 172.17.0.3:59757 connected at tick 0
+[5] Weather changed to BAD (flights suspended)
+[10] Weather changed to GOOD (flights resumed)
+[15] Weather changed to BAD (flights suspended)
+observer 172.17.0.3:56031 connected at tick 16
+[20] Weather changed to GOOD (flights resumed)
+[25] Weather changed to BAD (flights suspended)
+[30] Weather changed to GOOD (flights resumed)
+[35] Weather changed to BAD (flights suspended)
+[40] Weather changed to GOOD (flights resumed)
+[45] Weather changed to BAD (flights suspended)
+[50] Weather changed to GOOD (flights resumed)
+[55] Weather changed to BAD (flights suspended)
+[60] Weather changed to GOOD (flights resumed)
+[65] Weather changed to BAD (flights suspended)
+[70] Weather changed to GOOD (flights resumed)
+[75] Weather changed to BAD (flights suspended)
+[80] Weather changed to GOOD (flights resumed)
+[85] Weather changed to BAD (flights suspended)
+[90] Weather changed to GOOD (flights resumed)
+[95] Weather changed to BAD (flights suspended)
+[100] Weather changed to GOOD (flights resumed)
+[105] Weather changed to BAD (flights suspended)
+[110] Weather changed to GOOD (flights resumed)
+[115] Weather changed to BAD (flights suspended)
+[120] Weather changed to GOOD (flights resumed)
+[125] Weather changed to BAD (flights suspended)
+[130] Weather changed to GOOD (flights resumed)
+[135] Weather changed to BAD (flights suspended)
+[140] Weather changed to GOOD (flights resumed)
+[145] Weather changed to BAD (flights suspended)
+observer 172.17.0.2:57489 finished
+observer 172.17.0.3:39209 finished
+drones 172.17.0.3:59757 finished
+observer 172.17.0.3:56031 finished
+
+=== SIMULATION STATISTICS ===
+Simulation time: 150
+Total orders: 6
+Delivered orders: 4
+Failed orders: 2
+Pending orders: 0
+Orders in progress: 0
+Total flight distance: 163
+Delivery success rate: 66.67%
